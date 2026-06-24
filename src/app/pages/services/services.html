@@ -1,0 +1,179 @@
+<div class="services-page">
+  <header class="top-bar">
+    <div>
+      <span class="app-label">Auto maintenance dashboard</span>
+      <h2>Car Service Tracker</h2>
+      <p>Gestionează istoricul intervențiilor auto rapid și organizat.</p>
+    </div>
+
+    <button nz-button nzDanger type="button" (click)="logout()">
+      Logout
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay">
+      <span class="hero-badge">Smart car management</span>
+      <h1>CAR SERVICE TRACKER</h1>
+      <p>Ține evidența costurilor, reviziilor și intervențiilor importante pentru mașina ta.</p>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card blue">
+      <span>Total intervenții</span>
+      <strong>{{ services().length }}</strong>
+      <p>Operațiuni salvate</p>
+    </div>
+
+    <div class="stat-card purple">
+      <span>Total costuri</span>
+      <strong>{{ totalCost() }} lei</strong>
+      <p>Costuri înregistrate</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title">
+      <h3>Adaugă intervenție</h3>
+      <p>Completează detaliile unei noi operațiuni de service.</p>
+    </div>
+
+    <form (ngSubmit)="addService()" class="service-form">
+      <input
+        type="text"
+        name="type"
+        placeholder="Tip intervenție"
+        [(ngModel)]="newService.type"
+      />
+
+      <input
+        type="number"
+        name="cost"
+        placeholder="Cost"
+        [(ngModel)]="newService.cost"
+      />
+
+      <input
+        type="date"
+        name="date"
+        [(ngModel)]="newService.date"
+      />
+
+      <input
+        type="number"
+        name="mileage"
+        placeholder="Kilometraj"
+        [(ngModel)]="newService.mileage"
+      />
+
+      <input
+        type="text"
+        name="serviceName"
+        placeholder="Nume service"
+        [(ngModel)]="newService.serviceName"
+      />
+
+      <button nz-button nzType="primary" type="submit">
+        Add Service
+      </button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="table-header">
+      <div>
+        <h3>Istoric intervenții</h3>
+        <p>Poți căuta, sorta, edita sau șterge intervențiile salvate.</p>
+      </div>
+
+      <div class="search-box">
+        <span>Search</span>
+        <input
+          type="text"
+          placeholder="Caută după tip, service, dată..."
+          [ngModel]="searchTerm()"
+          (ngModelChange)="onSearch($event)"
+        />
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <tr>
+          <th (click)="sortBy('type')">Tip</th>
+          <th (click)="sortBy('cost')">Cost</th>
+          <th (click)="sortBy('date')">Data</th>
+          <th (click)="sortBy('mileage')">Kilometraj</th>
+          <th (click)="sortBy('serviceName')">Service</th>
+          <th>Acțiuni</th>
+        </tr>
+
+        <tr *ngFor="let s of filteredServices()">
+          <ng-container *ngIf="editingId === s.id; else viewRow">
+            <td>
+              <input type="text" [(ngModel)]="editedService.type" name="editType" />
+            </td>
+
+            <td>
+              <input type="number" [(ngModel)]="editedService.cost" name="editCost" />
+            </td>
+
+            <td>
+              <input type="date" [(ngModel)]="editedService.date" name="editDate" />
+            </td>
+
+            <td>
+              <input
+                type="number"
+                [(ngModel)]="editedService.mileage"
+                name="editMileage"
+              />
+            </td>
+
+            <td>
+              <input
+                type="text"
+                [(ngModel)]="editedService.serviceName"
+                name="editServiceName"
+              />
+            </td>
+
+            <td class="actions">
+              <button nz-button nzType="primary" type="button" (click)="saveEdit()">
+                Save
+              </button>
+
+              <button nz-button nzType="default" type="button" (click)="cancelEdit()">
+                Cancel
+              </button>
+            </td>
+          </ng-container>
+
+          <ng-template #viewRow>
+            <td>
+              <strong>{{ s.type }}</strong>
+            </td>
+            <td>{{ s.cost }} lei</td>
+            <td>{{ s.date }}</td>
+            <td>{{ s.mileage }} km</td>
+            <td>{{ s.serviceName }}</td>
+            <td class="actions">
+              <button nz-button nzType="default" type="button" (click)="startEdit(s)">
+                Edit
+              </button>
+
+              <button nz-button nzDanger type="button" (click)="deleteService(s.id)">
+                Delete
+              </button>
+            </td>
+          </ng-template>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+     Ai grijă de mașina ta, iar ea va avea grijă de tine.
+  </footer>
+</div>

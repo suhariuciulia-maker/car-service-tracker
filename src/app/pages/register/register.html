@@ -1,0 +1,67 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-hero">
+      <span>Car Service Tracker</span>
+      <h1>Create account</h1>
+      <p>Înregistrează-te pentru a salva și administra intervențiile mașinii tale.</p>
+    </div>
+
+    <div class="auth-form">
+      <h2>Register</h2>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="name-row">
+          <div>
+            <label>First Name</label>
+            <input placeholder="Maria" formControlName="firstName" />
+            <div class="error" *ngIf="registerSubmitted && registerForm.get('firstName')?.errors?.['required']">
+              First name is required
+            </div>
+          </div>
+
+          <div>
+            <label>Last Name</label>
+            <input placeholder="Popescu" formControlName="lastName" />
+            <div class="error" *ngIf="registerSubmitted && registerForm.get('lastName')?.errors?.['required']">
+              Last name is required
+            </div>
+          </div>
+        </div>
+
+        <label>Email</label>
+        <input placeholder="email@example.com" formControlName="email" />
+        <div class="error" *ngIf="registerSubmitted && registerForm.get('email')?.errors?.['required']">
+          Email is required
+        </div>
+        <div class="error" *ngIf="registerSubmitted && registerForm.get('email')?.errors?.['email']">
+          Email invalid
+        </div>
+
+        <label>Password</label>
+        <input type="password" placeholder="Password" formControlName="password" />
+        <div class="error" *ngIf="registerSubmitted && registerForm.get('password')?.errors?.['required']">
+          Password is required
+        </div>
+        <div class="error" *ngIf="registerSubmitted && registerForm.get('password')?.errors?.['passwordInvalid']">
+          Parola trebuie să conțină minim 6 caractere, o literă mare, o literă mică, o cifră și un caracter special.
+        </div>
+
+        <label>Confirm Password</label>
+        <input type="password" placeholder="Confirm password" formControlName="confirmPassword" />
+        <div class="error" *ngIf="registerSubmitted && registerForm.get('confirmPassword')?.errors?.['required']">
+          Confirm password is required
+        </div>
+
+        <div class="error" *ngIf="registerSubmitted && registerForm.errors?.['passwordMismatch']">
+          Parolele nu coincid
+        </div>
+
+        <button type="submit">Register</button>
+      </form>
+
+      <p class="auth-link">
+        Ai deja cont? <a [routerLink]="['/']">Login</a>
+      </p>
+    </div>
+  </div>
+</div>

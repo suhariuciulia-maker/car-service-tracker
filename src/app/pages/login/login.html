@@ -1,0 +1,48 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-hero">
+      <span>Car Service Tracker</span>
+      <h1>Welcome back</h1>
+      <p>Autentifică-te pentru a gestiona istoricul intervențiilor auto.</p>
+    </div>
+
+    <div class="auth-form">
+      <h2>Login</h2>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="email@example.com" />
+
+        <div class="error" *ngIf="loginForm.get('email')?.errors?.['required'] && loginForm.get('email')?.touched">
+          Email is required
+        </div>
+
+        <div class="error" *ngIf="loginForm.get('email')?.errors?.['email'] && loginForm.get('email')?.touched">
+          Email invalid
+        </div>
+
+        <label>Password</label>
+        <input type="password" formControlName="password" placeholder="Password" />
+
+        <div class="error" *ngIf="loginForm.get('password')?.errors?.['required'] && loginForm.get('password')?.touched">
+          Password is required
+        </div>
+
+        <div class="error" *ngIf="loginForm.get('password')?.errors?.['passwordInvalid'] && loginForm.get('password')?.touched">
+          Parola trebuie să conțină minim 6 caractere, literă mare, literă mică, cifră și caracter special.
+        </div>
+
+        <label class="remember">
+          <input type="checkbox" formControlName="rememberMe" />
+          Remember me
+        </label>
+
+        <button type="submit">Login</button>
+      </form>
+
+      <p class="auth-link">
+        Nu ai cont? <a [routerLink]="['/register']">Register</a>
+      </p>
+    </div>
+  </div>
+</div>
