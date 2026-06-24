@@ -1,0 +1,39 @@
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 22px;
+  margin-bottom: 26px;
+  align-items: stretch;
+}
+
+.stat-card {
+  border-radius: 22px;
+  padding: 24px;
+  color: white;
+}
+
+.blue {
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+}
+
+.purple {
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+}
+
+.stat-card span {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 38px;
+}
+
+button {
+  border: none;
+  border-radius: 16px;
+  padding: 0 22px;
+  font-weight: 800;
+  cursor: pointer;
+}

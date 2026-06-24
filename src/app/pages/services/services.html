@@ -19,19 +19,11 @@
     </div>
   </section>
 
-  <section class="stats">
-    <div class="stat-card blue">
-      <span>Total intervenții</span>
-      <strong>{{ services().length }}</strong>
-      <p>Operațiuni salvate</p>
-    </div>
-
-    <div class="stat-card purple">
-      <span>Total costuri</span>
-      <strong>{{ totalCost() }} lei</strong>
-      <p>Costuri înregistrate</p>
-    </div>
-  </section>
+  <app-service-stats
+  [totalServices]="services().length"
+  [totalCost]="totalCost()"
+  (clearSearch)="clearSearch()">
+</app-service-stats>
 
   <section class="card">
     <div class="section-title">

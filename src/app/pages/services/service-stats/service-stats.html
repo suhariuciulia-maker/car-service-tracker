@@ -1,0 +1,17 @@
+<div class="stats">
+  <div class="stat-card blue">
+    <span>Total intervenții</span>
+    <strong>{{ totalServices() }}</strong>
+    <p>Operațiuni salvate</p>
+  </div>
+
+  <div class="stat-card purple">
+    <span>Total costuri</span>
+    <strong>{{ totalCost() }} lei</strong>
+    <p>Costuri înregistrate</p>
+  </div>
+
+  <button type="button" (click)="onClearSearch()">
+    Clear Search
+  </button>
+</div>

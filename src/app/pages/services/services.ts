@@ -3,6 +3,7 @@ import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NzButtonModule } from 'ng-zorro-antd/button';
+import { ServiceStatsComponent } from './service-stats/service-stats';
 
 interface CarService {
   id: string;
@@ -18,7 +19,7 @@ type SortColumn = 'type' | 'cost' | 'date' | 'mileage' | 'serviceName';
 @Component({
   selector: 'app-services',
   standalone: true,
-  imports: [CommonModule, FormsModule, NzButtonModule],
+  imports: [CommonModule, FormsModule, NzButtonModule, ServiceStatsComponent],
   templateUrl: './services.html',
   styleUrl: './services.css'
 })
@@ -150,6 +151,10 @@ export class ServicesComponent {
 
   onSearch(value: string) {
     this.searchTerm.set(value);
+  }
+
+  clearSearch() {
+    this.searchTerm.set('');
   }
 
   sortBy(column: SortColumn) {

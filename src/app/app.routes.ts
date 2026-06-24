@@ -1,15 +1,21 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './pages/login/login';
-import { RegisterComponent } from './pages/register/register';
-import { ServicesComponent } from './pages/services/services';
 import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
-    { path: '', component: LoginComponent },
-    { path: 'register', component: RegisterComponent },
-    {
-        path: 'services',
-        component: ServicesComponent,
-        canActivate: [authGuard]
-    }
+  {
+    path: '',
+    loadComponent: () =>
+      import('./pages/login/login').then(m => m.LoginComponent)
+  },
+  {
+    path: 'register',
+    loadComponent: () =>
+      import('./pages/register/register').then(m => m.RegisterComponent)
+  },
+  {
+    path: 'services',
+    loadComponent: () =>
+      import('./pages/services/services').then(m => m.ServicesComponent),
+    canActivate: [authGuard]
+  }
 ];

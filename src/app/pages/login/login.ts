@@ -25,12 +25,18 @@ export class LoginComponent {
   }
 
   onSubmit() {
-    if (this.loginForm.valid) {
-      this.auth.login(this.loginForm.value);
-      console.log('LOGGED IN');
-      this.router.navigate(['/services']);
-    } else {
-      this.loginForm.markAllAsTouched();
-    }
+  if (this.loginForm.valid) {
+    this.auth.login(this.loginForm.value).subscribe({
+      next: () => {
+        console.log('LOGGED IN WITH FAKE API');
+        this.router.navigate(['/services']);
+      },
+      error: () => {
+        alert('Login failed. Incearca din nou.');
+      }
+    });
+  } else {
+    this.loginForm.markAllAsTouched();
   }
+}
 }
